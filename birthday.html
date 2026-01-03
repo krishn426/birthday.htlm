@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Letter 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* Letter Section */
+    .letter {
+      flex: 1.2;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      animation: slideIn 1.5s ease;
+    }
+
+    .letter h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+      color: #ffd700;
+    }
+
+    .letter p {
+      font-size: 18px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .signature {
+      margin-top: 40px;
+      font-style: italic;
+      font-size: 20px;
+      color: #ffb6c1;
+    }
+
+    /* Animation Section */
+    .animation {
+      flex: 0.8;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cake {
+      width: 200px;
+      height: 120px;
+      background: #ff69b4;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .cake::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 40px;
+      background: #ffc0cb;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .candle {
+      position: absolute;
+      top: -70px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 40px;
+      background: #fff;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      background: gold;
+      border-radius: 50%;
+      animation: flame 0.6s infinite alternate;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50%;
+      animation: rise 8s linear infinite;
+    }
+
+    .balloon:nth-child(1) { left: 10%; background: red; animation-delay: 0s; }
+    .balloon:nth-child(2) { left: 30%; background: yellow; animation-delay: 2s; }
+    .balloon:nth-child(3) { left: 50%; background: cyan; animation-delay: 4s; }
+    .balloon:nth-child(4) { left: 70%; background: lime; animation-delay: 1s; }
+    .balloon:nth-child(5) { left: 90%; background: violet; animation-delay: 3s; }
+
+    /* Animations */
+    @keyframes slideIn {
+      from { transform: translateX(-50px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes flame {
+      from { transform: translateX(-50%) scale(1); opacity: 0.8; }
+      to { transform: translateX(-50%) scale(1.2); opacity: 1; }
+    }
+
+    @keyframes rise {
+      0% { bottom: -100px; opacity: 0; }
+      10% { opacity: 1; }
+      100% { bottom: 110%; opacity: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .animation {
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Letter -->
+    <div class="letter">
+      <h1>🎉 Happy Birthday! 🎂</h1>
+      <p>
+        Dear <b>Special Person</b>,<br /><br />
+        Aaj ka din sirf tumhare liye hai 💖. Tumhari zindagi hamesha khushiyon se bhari rahe,
+        har sapna poora ho aur har muskurahat aur zyada chamke ✨.
+      </p>
+      <p>
+        Tum jaise ho, bilkul waise hi perfect ho. Aaj ke din cake bhi tumse zyada sweet lage 😄.
+        Enjoy your special day to the fullest!
+      </p>
+      <div class="signature">— With lots of love 💝</div>
+    </div>
+
+    <!-- Animation -->
+    <div class="animation">
+      <div class="cake">
+        <div class="candle"></div>
+        <div class="flame"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Balloons -->
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+  <div class="balloon"></div>
+</body>
+</html>
